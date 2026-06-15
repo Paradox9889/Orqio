@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Your Registration — Orqio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #080C14;
+      --surface:   #0F1624;
+      --border:    #1E2D47;
+      --blue:      #4F7CFF;
+      --mint:      #00E5A0;
+      --white:     #F0F4FF;
+      --muted:     #7A8BA8;
+      --error:     #FF5C6E;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .wordmark {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .paid-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(0, 229, 160, 0.08);
+      border: 1px solid rgba(0, 229, 160, 0.25);
+      color: var(--mint);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.25rem;
+    }
+
+    .paid-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 360px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Card ── */
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    /* ── Form fields ── */
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    label .required {
+      color: var(--blue);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A8BA8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    select option {
+      background: var(--surface);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* ── Radio / Checkbox groups ── */
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.6rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .option-item:hover {
+      border-color: var(--blue);
+      background: rgba(79, 124, 255, 0.05);
+    }
+
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .option-item span {
+      font-size: 0.92rem;
+      color: var(--white);
+    }
+
+    /* ── Submit button ── */
+    .submit-btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.9rem;
+      background: var(--blue);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      letter-spacing: 0.02em;
+    }
+
+    .submit-btn:hover { opacity: 0.88; }
+    .submit-btn:active { transform: scale(0.99); }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ── Loading state ── */
+    .submit-btn.loading::after {
+      content: '';
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-left: 0.6rem;
+      vertical-align: middle;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Error message ── */
+    .form-error {
+      display: none;
+      background: rgba(255, 92, 110, 0.1);
+      border: 1px solid rgba(255, 92, 110, 0.3);
+      color: var(--error);
+      font-size: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .form-error.visible { display: block; }
+
+    /* ── Footer note ── */
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 520px) {
+      .card { padding: 1.5rem 1.25rem; border-radius: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <span class="wordmark">Orqio</span>
+    <div class="paid-badge">Payment confirmed</div>
+    <h1>Complete your registration</h1>
+    <p class="subtitle">Fill in your details below. This takes less than a minute.</p>
+  </div>
+
+  <div class="card">
+    <div class="form-error" id="formError">Something went wrong. Please check your details and try again.</div>
+
+    <form id="registrationForm" method="POST" action="/register/{{ org_id }}/{{ token }}">
+
+      {% for field in fields %}
+      <div class="field">
+
+        <label for="field_{{ loop.index }}">
+          {{ field.field_label }}
+          {% if field.is_required %}<span class="required">*</span>{% endif %}
+        </label>
+
+        {% if field.field_type == "text" %}
+          <input
+            type="text"
+            id="field_{{ loop.index }}"
+            name="{{ field.field_label }}"
+            placeholder="{{ field.placeholder or '' }}"
+            {% if field.is_required %}required{% endif %}
+          />
+
+        {% elif field.field_type == "email" %}
+          <input
+            type="email"
+            id="field_{{ loop.index }}"
+            name="{{ field.field_label }}"
+            placeholder="{{ field.placeholder or 'you@example.com' }}"
+            {% if field.is_required %}required{% endif %}
+          />
+
+        {% elif field.field_type == "phone" %}
+          <input
+            type="tel"
+            id="field_{{ loop.index }}"
+            name="{{ field.field_label }}"
+            placeholder="{{ field.placeholder or '07XX XXX XXX' }}"
+            {% if field.is_required %}required{% endif %}
+          />
+
+        {% elif field.field_type == "number" %}
+          <input
+            type="number"
+            id="field_{{ loop.index }}"
+            name="{{ field.field_label }}"
+            placeholder="{{ field.placeholder or '' }}"
+            {% if field.is_required %}required{% endif %}
+          />
+
+        {% elif field.field_type == "textarea" %}
+          <textarea
+            id="field_{{ loop.index }}"
+            name="{{ field.field_label }}"
+            placeholder="{{ field.placeholder or '' }}"
+            {% if field.is_required %}required{% endif %}
+          ></textarea>
+
+        {% elif field.field_type == "select" %}
+          <select
+            id="field_{{ loop.index }}"
+            name="{{ field.field_label }}"
+            {% if field.is_required %}required{% endif %}
+          >
+            <option value="" disabled selected>Choose one</option>
+            {% for option in field.options %}
+              <option value="{{ option }}">{{ option }}</option>
+            {% endfor %}
+          </select>
+
+        {% elif field.field_type == "radio" %}
+          <div class="options-group">
+            {% for option in field.options %}
+            <label class="option-item" for="field_{{ loop.index }}_{{ loop.index }}">
+              <input
+                type="radio"
+                id="field_{{ loop.index }}_{{ loop.index }}"
+                name="{{ field.field_label }}"
+                value="{{ option }}"
+                {% if field.is_required %}required{% endif %}
+              />
+              <span>{{ option }}</span>
+            </label>
+            {% endfor %}
+          </div>
+
+        {% elif field.field_type == "checkbox" %}
+          <div class="options-group">
+            {% for option in field.options %}
+            <label class="option-item" for="field_{{ loop.index }}_{{ loop.index }}">
+              <input
+                type="checkbox"
+                id="field_{{ loop.index }}_{{ loop.index }}"
+                name="{{ field.field_label }}"
+                value="{{ option }}"
+              />
+              <span>{{ option }}</span>
+            </label>
+            {% endfor %}
+          </div>
+
+        {% endif %}
+      </div>
+      {% endfor %}
+
+      <button type="submit" class="submit-btn" id="submitBtn">Save my details</button>
+    </form>
+  </div>
+
+  <p class="footer-note">Your payment is already recorded. This form completes your membership profile.</p>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const btn = document.getElementById('submitBtn');
+    const errorBox = document.getElementById('formError');
+
+    form.addEventListener('submit', function(e) {
+      errorBox.classList.remove('visible');
+      btn.disabled = true;
+      btn.classList.add('loading');
+      btn.textContent = 'Saving';
+    });
+
+    // Re-enable if browser back-button returns to page
+    window.addEventListener('pageshow', function() {
+      btn.disabled = false;
+      btn.classList.remove('loading');
+      btn.textContent = 'Save my details';
+    });
+  </script>
+
+</body>
+</html>

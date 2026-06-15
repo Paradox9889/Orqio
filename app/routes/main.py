@@ -4,8 +4,8 @@ main_bp = Blueprint("main", __name__)
 
 @main_bp.route("/")
 def index():
-    return "ClubStack is running ✅"
+    return "Orqio is running ✅"
 
 @main_bp.route("/health")
 def health():
-    return {"status": "ok", "message": "ClubStack backend is healthy"}
+    return {"status": "ok", "message": "Orqio backend is healthy"}
