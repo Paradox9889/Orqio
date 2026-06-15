@@ -1,3 +1,4 @@
+from app.services import send_welcome_sms
 from flask import Blueprint, render_template, request, jsonify
 from app import supabase
 
@@ -22,6 +23,8 @@ def show_form(org_id, token):
         .eq("org_id", org_id)\
         .order("display_order")\
         .execute()
+
+    print("FIELDS:", fields.data)
 
     return render_template("register.html", 
         fields=fields.data, 
@@ -60,5 +63,11 @@ def submit_form(org_id, token):
         .update({"status": "used"})\
         .eq("id", token)\
         .execute()
+
+    send_welcome_sms(
+    phone_number=payment_event["phone_number"],
+    org_name="SAWEET",
+    group_link=None
+)
 
     return render_template("success.html")
